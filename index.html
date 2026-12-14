@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WH Questions – Homework | Family & Friends 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#0E4F4F;--gold:#7FD8CC;--cream:#EEF9F7;--brown:#0B6E69;--ok:#1f7a3a;--okbg:#e3f4e7;--bad:#b3261e;--badbg:#fbe5e3;--line:#cfe8e4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--dark);font-family:'DM Sans',system-ui,sans-serif;font-size:18px;line-height:1.5}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',sans-serif;line-height:1.15;margin:0}
+.hero{background:var(--dark);color:var(--cream);padding:26px 16px 28px}
+.hero .in{max-width:860px;margin:0 auto;display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:700}
+.hero h1{font-size:clamp(28px,6vw,44px);margin:6px 0 4px;color:#fff}
+.hero .sub{color:var(--gold);font-weight:500}
+.wh{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.wh span{background:var(--gold);color:var(--dark);border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px}
+main{max-width:860px;margin:0 auto;padding:18px 16px 80px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.part-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:3px solid var(--gold);padding-bottom:6px;margin-bottom:8px}
+.part-h h2{font-size:24px}
+.part-h .mk{color:var(--brown);font-weight:700;white-space:nowrap}
+.intro{margin:4px 0 10px}
+.item{padding:12px 0;border-top:1px dashed var(--line)}
+.item:first-of-type{border-top:0}
+.q{font-weight:500;margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.q .n{display:inline-block;min-width:28px;font-weight:700;color:var(--brown)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;background:var(--cream);min-height:44px}
+.opts input{width:20px;height:20px;accent-color:var(--brown)}
+.opts label:has(input:checked){border-color:var(--brown);background:var(--gold)}
+input[type=text],select{font:inherit;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;min-height:44px}
+input[type=text]{width:100%;max-width:360px}
+input[type=text]:focus,select:focus{outline:none;border-color:var(--brown)}
+.listen{background:var(--dark);color:var(--cream);border-radius:14px;padding:14px;margin:8px 0 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;background:var(--gold);color:var(--dark);min-height:44px}
+.btn.dark{background:var(--dark);color:var(--gold)}
+.btn.sm{padding:6px 12px;min-height:38px;font-size:15px}
+.btn.ghost{background:var(--cream);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.passage{background:var(--cream);border-left:6px solid var(--gold);border-radius:12px;padding:14px 16px;margin:6px 0 12px;font-size:19px;line-height:1.7}
+.passage h3{color:var(--brown);margin-bottom:6px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.tile{font:inherit;font-weight:700;border:2px solid var(--brown);background:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;min-height:40px}
+.tile.used{visibility:hidden}
+.built{min-height:50px;border:2px dashed var(--brown);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--cream)}
+.built:empty::before{content:'Tap the words in order';color:#5f8582;font-size:15px;padding-left:6px}
+.built .tile{background:var(--gold)}
+.fb{margin-top:8px;font-weight:700;font-size:16px;border-radius:10px;padding:6px 10px;display:none}
+.done .fb{display:block}
+.item.right .fb{background:var(--okbg);color:var(--ok)}
+.item.wrong .fb{background:var(--badbg);color:var(--bad)}
+.transcript{display:none;margin-top:12px;background:var(--cream);border-radius:12px;padding:10px 14px;font-size:16px}
+.done .transcript{display:block}
+.namebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.submitbar{text-align:center;margin:24px 0}
+.score{display:none;text-align:center;background:var(--dark);color:var(--cream);border-radius:16px;padding:20px;margin:16px 0}
+.score .big{font-family:'Bricolage Grotesque',sans-serif;font-size:56px;color:var(--gold);font-weight:800;line-height:1}
+.score .parts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.score .parts span{background:#17605f;border-radius:10px;padding:4px 10px;font-size:15px}
+.small{font-size:14px;color:#3f5f5c}
+.emo{font-size:22px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in"><div>
+<div class="kicker">Homework · Practise at home</div>
+<h1>WH Questions Homework</h1>
+<div class="sub">Family &amp; Friends 1 · What · Where · When · Who · Which · What time</div>
+<div class="wh"><span>What?</span><span>Where?</span><span>When?</span><span>Who?</span><span>Which?</span><span>What time?</span></div>
+</div>
+</div></header>
+<main>
+<div class="card">
+  <div class="namebox"><label for="sname"><b>Your name:</b></label><input type="text" id="sname" placeholder="Write your name"></div>
+  <p class="small" style="margin:10px 0 0">Press <b>▶ Play</b> to listen. You can listen many times. Press <b>🐢 Slow</b> to hear it slowly. At the end press <b>Submit</b> to see your score.</p>
+</div>
+<div id="parts"></div>
+<div class="score" id="score"></div>
+<div class="submitbar"><button class="btn dark" id="submit">✅ Submit my answers</button> <button class="btn ghost" id="again" style="display:none">🔄 Try again</button></div>
+</main>
+<script>
+var DATA = {
+  title: "WH Questions – Homework | Family & Friends 1",
+  kicker: "Homework · Practise at home",
+  h1: "WH Questions Homework",
+  parts: [
+    {
+      title: "1. Listening: Tom's birthday", short: "Listening 1",
+      intro: "Press ▶ Play and listen to Tom. Then choose the right answer.",
+      audioLabel: "Listen to Tom",
+      audio: [
+        {who:"A", name:"Tom", text:"Hi! I'm Tom. Today is my birthday. I'm eight!"},
+        {who:"A", name:"Tom", text:"My birthday is in July. The party is on Sunday."},
+        {who:"A", name:"Tom", text:"The party is at four o'clock. It's in the garden."},
+        {who:"A", name:"Tom", text:"This is my cousin. Her name is Anna."},
+        {who:"A", name:"Tom", text:"I've got two cakes. A big cake and a small cake. The big cake is for my friends."}
+      ],
+      items: [
+        {type:"mc", q:"<b>When</b> is Tom's birthday?", options:["in May","in July","in December"], answer:1},
+        {type:"mc", q:"<b>What time</b> is the party?", options:["🕓 four o'clock","🕗 eight o'clock","🕐 one o'clock"], answer:0},
+        {type:"mc", q:"<b>Where</b> is the party?", options:["in the kitchen","at school","in the garden"], answer:2},
+        {type:"mc", q:"<b>Who</b> is Anna?", options:["Tom's sister","Tom's cousin","Tom's teacher"], answer:1},
+        {type:"mc", q:"<b>Which</b> cake is for Tom's friends?", options:["🎂 the big cake","🧁 the small cake","🍰 the pink cake"], answer:0}
+      ]
+    },
+    {
+      title: "2. Listening: Question and answer", short: "Listening 2",
+      intro: "Press ▶ Play. Listen to the question. Choose the right answer.",
+      items: [
+        {type:"mc", say:"Who is he?", q:"Question 1", options:["He's my grandpa.","It's green.","It's in the box."], answer:0},
+        {type:"mc", say:"What is this?", q:"Question 2", options:["She's my friend.","It's a pencil case.","On Monday."], answer:1},
+        {type:"mc", say:"Where is my teddy?", q:"Question 3", options:["It's two o'clock.","It's my teddy.","It's on the chair."], answer:2},
+        {type:"mc", say:"When is the party?", q:"Question 4", options:["On Saturday.","It's a cake.","She's my mum."], answer:0},
+        {type:"mc", say:"What time is it?", q:"Question 5", options:["It's under the bed.","It's six o'clock.","He's my brother."], answer:1},
+        {type:"mc", say:"Which bike is yours? The red bike or the blue bike?", q:"Question 6", options:["In the park.","At nine o'clock.","The blue bike."], answer:2}
+      ]
+    },
+    {
+      title: "3. Reading: Mia at the zoo", short: "Reading",
+      intro: "Read about Mia. Then answer the questions.",
+      passage: "<h3>Mia at the zoo 🦁</h3>Hello! My name is Mia. Today is <b>Sunday</b>. I'm at the <b>zoo</b> with my <b>dad</b>.<br>We see the animals at <b>nine o'clock</b>. The lion is big and yellow. The monkey is in the <b>tree</b>. 🐒<br>My brother, Ben, is here too. He likes the <b>elephant</b>. I've got two hats. I've got a pink hat and a white hat. My <b>pink</b> hat is on my head.<br>We eat lunch at <b>one o'clock</b>.",
+      items: [
+        {type:"mc", q:"<b>Who</b> is Mia with?", options:["her dad","her grandpa","her teacher"], answer:0},
+        {type:"mc", q:"<b>Where</b> are they?", options:["at the beach","at the zoo","at home"], answer:1},
+        {type:"mc", q:"<b>When</b> is it? What day?", options:["Tuesday","Saturday","Sunday"], answer:2},
+        {type:"mc", q:"<b>Where</b> is the monkey?", options:["in the tree","in the water","under the car"], answer:0},
+        {type:"mc", q:"<b>Which</b> hat is on Mia's head?", options:["⚪ the white hat","🩷 the pink hat","🔵 the blue hat"], answer:1},
+        {type:"text", q:"<b>What time</b> do they see the animals? <span class='small'>(write the time)</span>", accept:["nine o'clock","9 o'clock","nine","9","9:00","9.00"]},
+        {type:"text", q:"<b>What</b> animal does Ben like?", accept:["elephant","elephants","an elephant","the elephant"]},
+        {type:"text", q:"<b>What time</b> do they eat lunch?", accept:["one o'clock","1 o'clock","one","1","1:00","1.00"]}
+      ]
+    },
+    {
+      title: "4. Quiz A: Choose the question word", short: "Quiz A",
+      intro: "Look at the answer. Choose the right question word.",
+      items: [
+        {type:"select", before:"", options:["What","Where","When","Who","Which","What time"], answer:"Who", after:" is she? — She's my grandma."},
+        {type:"select", before:"", options:["What","Where","When","Who","Which","What time"], answer:"What time", after:" is it? — It's five o'clock."},
+        {type:"select", before:"", options:["What","Where","When","Who","Which","What time"], answer:"Where", after:" is my book? — It's in your bag."},
+        {type:"select", before:"", options:["What","Where","When","Who","Which","What time"], answer:"What", after:" is it? — It's a robot."},
+        {type:"select", before:"", options:["What","Where","When","Who","Which","What time"], answer:"When", after:" is the football game? — On Tuesday."},
+        {type:"select", before:"", options:["What","Where","When","Who","Which","What time"], answer:"Which", after:" pen is yours? — The black pen."},
+        {type:"select", before:"", options:["What","Where","When","Who","Which","What time"], answer:"Who", after:" is your teacher? — Miss Jones."},
+        {type:"select", before:"", options:["What","Where","When","Who","Which","What time"], answer:"Where", after:" is the bird? — It's on the window."}
+      ]
+    },
+    {
+      title: "5. Quiz B: Match the question and the answer", short: "Quiz B",
+      intro: "Read the question. Choose the right answer (a–f).",
+      box: "<b>a</b> In the bathroom. &nbsp; <b>b</b> It's a banana. &nbsp; <b>c</b> He's my uncle. &nbsp; <b>d</b> In August. &nbsp; <b>e</b> At eight o'clock. &nbsp; <b>f</b> The orange one.",
+      items: [
+        {type:"select", before:"What is it? → ", options:["a","b","c","d","e","f"], answer:"b"},
+        {type:"select", before:"Who is he? → ", options:["a","b","c","d","e","f"], answer:"c"},
+        {type:"select", before:"When is your birthday? → ", options:["a","b","c","d","e","f"], answer:"d"},
+        {type:"select", before:"Where is Dad? → ", options:["a","b","c","d","e","f"], answer:"a"},
+        {type:"select", before:"Which T-shirt is yours? → ", options:["a","b","c","d","e","f"], answer:"f"},
+        {type:"select", before:"What time do you go to bed? → ", options:["a","b","c","d","e","f"], answer:"e"}
+      ]
+    },
+    {
+      title: "6. Quiz C: Make the question", short: "Quiz C",
+      intro: "Tap the words in the right order to make a question.",
+      items: [
+        {type:"build", q:"👧", answer:"Who is she?"},
+        {type:"build", q:"🎒", answer:"Where is my bag?"},
+        {type:"build", q:"🎂", answer:"When is your birthday?"},
+        {type:"build", q:"🚗", answer:"Which car is yours?"}
+      ]
+    }
+  ]
+};
+var FORM_URL = 'https://formspree.io/f/mkjbrqvk';
+
+/* ---------- speech ---------- */
+var VOICES = [];
+function loadVoices(){ if(!window.speechSynthesis) return; var v = speechSynthesis.getVoices().filter(function(x){return /^en[-_]/i.test(x.lang)});
+  var pref = function(x){return /en[-_](GB|US)/i.test(x.lang)?0:1};
+  VOICES = v.sort(function(a,b){return pref(a)-pref(b)}); }
+if (window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function speak(lines, slow){
+  if(!window.speechSynthesis){ alert('Sorry, this browser cannot play the sound. Please try Chrome or Edge.'); return; }
+  speechSynthesis.cancel();
+  if(typeof lines === 'string') lines = [{who:'A', text:lines}];
+  lines.forEach(function(l){
+    var u = new SpeechSynthesisUtterance(l.text);
+    u.lang = 'en-GB'; u.rate = slow ? 0.6 : 0.85;
+    var a = VOICES[0], b = VOICES[1] || VOICES[0];
+    if (l.who === 'B'){ if(b) u.voice = b; u.pitch = 1.35; } else { if(a) u.voice = a; u.pitch = 1.0; }
+    speechSynthesis.speak(u);
+  });
+}
+function playBtns(lines){
+  var w = document.createElement('span'); w.style.display='inline-flex'; w.style.gap='6px';
+  var p = document.createElement('button'); p.type='button'; p.className='btn sm'; p.textContent='▶ Play'; p.onclick=function(){speak(lines,false)};
+  var s = document.createElement('button'); s.type='button'; s.className='btn sm ghost'; s.textContent='🐢 Slow'; s.onclick=function(){speak(lines,true)};
+  w.appendChild(p); w.appendChild(s); return w;
+}
+
+/* ---------- helpers ---------- */
+function norm(s){ return (s||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\b(the|a|an|it's|it is|at)\b/g,' ').replace(/\s+/g,' ').trim(); }
+function normSent(s){ return (s||'').toLowerCase().replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim(); }
+function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+function shuffle(arr, seed){ var a=arr.slice(), s=seed||7; for(var i=a.length-1;i>0;i--){ s=(s*9301+49297)%233280; var j=Math.floor(s/233280*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+
+/* ---------- render ---------- */
+var ITEMS = []; var qn = 0;
+DATA.parts.forEach(function(part, pi){
+  var card = el('section','card'); card.id='part'+pi;
+  var total = part.items.length;
+  card.appendChild(el('div','part-h','<h2>'+part.title+'</h2><span class="mk">'+total+' marks</span>'));
+  if(part.intro) card.appendChild(el('p','intro',part.intro));
+  if(part.audio){ var L = el('div','listen'); L.appendChild(el('span',null,'🎧 <b>'+(part.audioLabel||'Listen')+'</b>')); L.appendChild(playBtns(part.audio)); card.appendChild(L); }
+  if(part.passage) card.appendChild(el('div','passage',part.passage));
+  if(part.box) card.appendChild(el('div','passage',part.box));
+  part.items.forEach(function(it, ii){
+    qn++; var box = el('div','item'); var q = el('div','q');
+    q.appendChild(el('span','n',qn+'.'));
+    if(it.say) q.appendChild(playBtns(it.say));
+    if(it.q) q.appendChild(el('span',null,it.q));
+    box.appendChild(q);
+    var name = 'q'+qn, rec = {part:pi, box:box, it:it};
+    if(it.type==='mc'){
+      var o = el('div','opts');
+      it.options.forEach(function(op, k){ var lab = el('label'); lab.innerHTML='<input type="radio" name="'+name+'" value="'+k+'"> <span>'+op+'</span>'; o.appendChild(lab); });
+      box.appendChild(o);
+      rec.get=function(){ var c=box.querySelector('input:checked'); return c?+c.value:-1 };
+      rec.check=function(v){ return v===it.answer };
+      rec.show=function(){ return it.options[it.answer] };
+    } else if(it.type==='select'){
+      var s = el('select'); s.innerHTML='<option value="">— choose —</option>'+it.options.map(function(op){return '<option>'+op+'</option>'}).join('');
+      var line = el('div','q');
+      if(it.before!=null){ line.appendChild(el('span',null,it.before)); }
+      line.appendChild(s);
+      if(it.after!=null){ line.appendChild(el('span',null,it.after)); }
+      box.appendChild(line);
+      rec.get=function(){ return s.value };
+      rec.check=function(v){ return v===it.answer };
+      rec.show=function(){ return it.answer };
+    } else if(it.type==='text'){
+      var t = el('input'); t.type='text'; t.placeholder='Write here'; t.autocomplete='off'; box.appendChild(t);
+      rec.get=function(){ return t.value };
+      rec.check=function(v){ var n=norm(v); return n!=='' && it.accept.some(function(a){return norm(a)===n}) };
+      rec.show=function(){ return it.accept[0] };
+    } else if(it.type==='build'){
+      var words = it.answer.replace(/[?.!]$/,'').split(' ');
+      var built = el('div','built'), tiles = el('div','tiles');
+      shuffle(words.map(function(w,k){return {w:w,k:k}}), qn*13+5).forEach(function(o){
+        var b = el('button','tile',o.w); b.type='button';
+        b.onclick=function(){ if(rec.locked||b.classList.contains('used')) return; b.classList.add('used');
+          var c = el('button','tile',o.w); c.type='button'; c.onclick=function(){ if(rec.locked) return; c.remove(); b.classList.remove('used'); }; built.appendChild(c); };
+        tiles.appendChild(b);
+      });
+      box.appendChild(tiles); box.appendChild(built);
+      var clr = el('button','btn sm ghost','↺ Start again'); clr.type='button'; clr.style.marginTop='6px';
+      clr.onclick=function(){ if(rec.locked) return; built.innerHTML=''; tiles.querySelectorAll('.tile').forEach(function(x){x.classList.remove('used')}) };
+      box.appendChild(clr);
+      rec.get=function(){ return Array.prototype.map.call(built.children,function(c){return c.textContent}).join(' ') };
+      rec.check=function(v){ return normSent(v)===normSent(it.answer) };
+      rec.show=function(){ return it.answer };
+      rec.reset=function(){ built.innerHTML=''; tiles.querySelectorAll('.tile').forEach(function(x){x.classList.remove('used')}) };
+    }
+    box.appendChild(el('div','fb'));
+    ITEMS.push(rec); card.appendChild(box);
+  });
+  if(part.audio || part.transcript){
+    var tr = part.transcript || part.audio.map(function(l){return (l.name?'<b>'+l.name+':</b> ':'')+l.text}).join('<br>');
+    card.appendChild(el('div','transcript','<b>📄 What you heard:</b><br>'+tr));
+  }
+  document.getElementById('parts').appendChild(card);
+});
+
+/* ---------- marking ---------- */
+function mark(){
+  var name = document.getElementById('sname').value.trim();
+  if(!name){ alert('Please write your name at the top first.'); document.getElementById('sname').focus(); return; }
+  var blanks = ITEMS.filter(function(r){ var v=r.get(); return v===-1||v===''}).length;
+  if(blanks && !confirm(blanks+' question(s) have no answer. Submit anyway?')) return;
+  var got=0, per={}, lines=[];
+  ITEMS.forEach(function(r){
+    var v=r.get(), ok=r.check(v); r.locked=true;
+    per[r.part]=per[r.part]||[0,0]; per[r.part][1]++;
+    if(ok){ got++; per[r.part][0]++; }
+    r.box.classList.add(ok?'right':'wrong');
+    r.box.querySelector('.fb').innerHTML = ok ? '✔ Correct!' : '✘ The answer is: <u>'+r.show()+'</u>';
+    lines.push({part:DATA.parts[r.part].short, q:qText(r), a:ansText(r,v), ok:ok, right:r.show()});
+    r.box.querySelectorAll('input,select').forEach(function(x){x.disabled=true});
+  });
+  document.body.classList.add('done');
+  document.querySelectorAll('.card').forEach(function(c){c.classList.add('done')});
+  var pct = Math.round(got/ITEMS.length*100);
+  var msg = pct>=90?'🌟 Excellent!':pct>=70?'👏 Very good!':pct>=50?'🙂 Good try!':'💪 Keep practising!';
+  var sc = document.getElementById('score');
+  sc.innerHTML = '<div>'+(name?name+', your score':'Your score')+'</div><div class="big">'+got+' / '+ITEMS.length+'</div><div style="font-size:20px;margin-top:6px">'+pct+'% · '+msg+'</div><div class="parts">'+
+    DATA.parts.map(function(p,i){return '<span>'+p.short+': '+per[i][0]+'/'+per[i][1]+'</span>'}).join('')+'</div><div class="small" style="color:var(--gold);margin-top:10px">Scroll up to see the corrections in green and red.</div>';
+  sc.innerHTML += '<div id="sendst" style="margin-top:12px;font-weight:700">📨 Sending to your teacher…</div>';
+  sc.style.display='block';
+  send(name, got, pct, per, lines);
+  document.getElementById('submit').style.display='none';
+  document.getElementById('again').style.display='inline-block';
+  sc.scrollIntoView({behavior:'smooth'});
+}
+function strip(h){ var d=document.createElement('div'); d.innerHTML=h||''; return d.textContent.replace(/\s+/g,' ').trim(); }
+function qText(r){ var it=r.it;
+  if(it.type==='select') return strip((it.before||'')+' ___ '+(it.after||''));
+  if(it.say) return 'Heard: "'+(typeof it.say==='string'?it.say:it.say.map(function(l){return l.text}).join(' '))+'"';
+  if(it.type==='build') return 'Make the question '+strip(it.q||'');
+  return strip(it.q); }
+function ansText(r,v){ var it=r.it; if(it.type==='mc') return v<0?'(no answer)':strip(it.options[v]); return (v===''||v==null)?'(no answer)':v; }
+var ATTEMPT=0, LAST=null;
+function send(name, got, pct, per, lines){
+  ATTEMPT++;
+  var data = {_subject: DATA.h1+' – '+name+' – '+got+'/'+ITEMS.length,
+    'Student': name, 'Page': DATA.h1, 'Attempt': ATTEMPT, 'Score': got+' / '+ITEMS.length+' ('+pct+'%)'};
+  DATA.parts.forEach(function(p,i){ data['Score – '+p.short] = per[i][0]+' / '+per[i][1]; });
+  lines.forEach(function(l,i){ var n=('0'+(i+1)).slice(-2);
+    data['Q'+n+' '+(l.ok?'✔':'✘')+' ['+l.part+']'] = l.q+'  |  Answer: '+l.a+(l.ok?'  |  CORRECT':'  |  WRONG – correct answer: '+l.right); });
+  LAST = data; post(data);
+}
+function post(data){
+  var st=document.getElementById('sendst'); if(st) st.innerHTML='📨 Sending to your teacher…';
+  fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+   .then(function(r){ if(!r.ok) throw 0; if(st) st.innerHTML='✅ Your answers were sent to your teacher.'; })
+   .catch(function(){ if(st){ st.innerHTML='⚠️ Not sent. Check the internet and <button class="btn sm" type="button" id="resend">Send again</button>'; document.getElementById('resend').onclick=function(){post(LAST)}; } });
+}
+function again(){
+  ITEMS.forEach(function(r){ r.locked=false; r.box.classList.remove('right','wrong');
+    r.box.querySelectorAll('input,select').forEach(function(x){x.disabled=false; if(x.type==='radio') x.checked=false; else if(x.type==='text') x.value=''; else if(x.tagName==='SELECT') x.value='';});
+    if(r.reset) r.reset(); });
+  document.body.classList.remove('done');
+  document.querySelectorAll('.card').forEach(function(c){c.classList.remove('done')});
+  document.getElementById('score').style.display='none';
+  document.getElementById('submit').style.display='inline-block';
+  document.getElementById('again').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('submit').onclick=mark;
+document.getElementById('again').onclick=again;
+window.__WH = {ITEMS:ITEMS, mark:mark, again:again};
+</script>
+</body>
+</html>
